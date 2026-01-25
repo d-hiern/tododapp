@@ -3,7 +3,7 @@ import { useWallet } from '@solana/wallet-adapter-react';
 import { PublicKey } from '@solana/web3.js';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-hot-toast'; // Cần cài: npm install react-hot-toast
-
+import { BN } from "@coral-xyz/anchor";
 export function useTodoOperations() {
   const { program } = useAnchorProgram();
   const { publicKey } = useWallet();
@@ -26,12 +26,13 @@ export function useTodoOperations() {
     if (!todoPDA) return;
 
     try {
+      const id= new BN(Date.now())
       const tx = await program.methods
-        .initialize(content) // Gọi hàm initialize
+        .initialize( content) // Gọi hàm initialize
         .accounts({
           todo: todoPDA,
           authority: publicKey,
-          systemProgram: PublicKey.default, // Anchor tự điền, nhưng khai báo cho rõ
+          
         })
         .rpc();
       

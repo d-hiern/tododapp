@@ -10,6 +10,7 @@ pub mod tododapp {
         let todo = &mut ctx.accounts.todo;
         todo.authority = ctx.accounts.authority.key();
         todo.content = content;
+      
         todo.completed = false;
         Ok(())
     }
